@@ -1,0 +1,3 @@
+stdout: 0 bytes
+stderr: odo-rides: settlement failed: malformed record at data/trips_a.log:2: expected 4 fields but found 3 [DRIVER_01,T2,STANDARD]
+exit code: 1

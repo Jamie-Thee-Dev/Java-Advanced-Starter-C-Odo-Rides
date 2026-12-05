@@ -1,0 +1,7 @@
+run 1: stdout identical to the independent oracle
+run 2: stdout identical to the independent oracle
+run 3: stdout identical to the independent oracle
+run 4: stdout identical to the independent oracle
+run 5: stdout identical to the independent oracle
+log lines on disk (wc -l): 9000
+reconciliation line:       reconciled: 9000 trips settled from 9000 records in 150 logs (STANDARD 8338, POOL 662)
