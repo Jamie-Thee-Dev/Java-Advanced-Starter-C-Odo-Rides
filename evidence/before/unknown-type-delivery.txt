@@ -1,0 +1,5 @@
+Earnings per driver (pesewas):
+  DRIVER_01: 800
+  DRIVER_02: 1400
+Pool fares collected: 2000 (1 pool trips)
+Total paid to drivers: 2200

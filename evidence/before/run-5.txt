@@ -1,0 +1,33 @@
+Exception in thread "pool-1-thread-1" java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at BatchTally.addWarning(BatchTally.java:63)
+	at BatchTally.processFile(BatchTally.java:53)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Exception in thread "pool-1-thread-2" java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at BatchTally.addWarning(BatchTally.java:63)
+	at BatchTally.processFile(BatchTally.java:53)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Earnings per driver (pesewas):
+  DRIVER_01: 2589764
+  DRIVER_02: 2781464
+  DRIVER_03: 2580895
+  DRIVER_04: 2529727
+  DRIVER_05: 2538979
+  DRIVER_06: 2675638
+  DRIVER_07: 2748458
+  DRIVER_08: 2656955
+  DRIVER_09: 2863656
+  DRIVER_10: 2464069
+  DRIVER_11: 2577233
+  DRIVER_12: 1948750
+Pool fares collected: 2899844 (656 pool trips)
+Total paid to drivers: 30955588

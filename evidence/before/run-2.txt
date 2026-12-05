@@ -1,0 +1,60 @@
+Exception in thread "pool-1-thread-3" java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at BatchTally.addWarning(BatchTally.java:63)
+	at BatchTally.processFile(BatchTally.java:53)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Exception in thread "pool-1-thread-2" java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at BatchTally.addWarning(BatchTally.java:63)
+	at BatchTally.processFile(BatchTally.java:53)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Exception in thread "pool-1-thread-1" java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at BatchTally.addWarning(BatchTally.java:63)
+	at BatchTally.processFile(BatchTally.java:53)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Exception in thread "pool-1-thread-6" java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at BatchTally.addWarning(BatchTally.java:63)
+	at BatchTally.processFile(BatchTally.java:53)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Exception in thread "pool-1-thread-4" java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
+	at BatchTally.addWarning(BatchTally.java:63)
+	at BatchTally.processFile(BatchTally.java:53)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Earnings per driver (pesewas):
+  DRIVER_01: 2577437
+  DRIVER_02: 2725980
+  DRIVER_03: 2620659
+  DRIVER_04: 2512595
+  DRIVER_05: 2498136
+  DRIVER_06: 2654033
+  DRIVER_07: 2695368
+  DRIVER_08: 2644029
+  DRIVER_09: 2822044
+  DRIVER_10: 2374191
+  DRIVER_11: 2580834
+  DRIVER_12: 2573076
+Pool fares collected: 2852341 (511 pool trips)
+Total paid to drivers: 31278382

@@ -1,0 +1,10 @@
+Exception in thread "pool-1-thread-1" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3
+	at BatchTally.processFile(BatchTally.java:47)
+	at BatchTally.lambda$tally$0(BatchTally.java:72)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+Earnings per driver (pesewas):
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+  DRIVER_01: 800
+Pool fares collected: 0 (0 pool trips)
+Total paid to drivers: 800
