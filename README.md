@@ -1,42 +1,45 @@
 # Odo Rides: Daily Driver Settlement
 
-Starter repository for the **Java Advanced** applied lab. Read the lab brief
-alongside this repository; it explains the business, what you must deliver, and how
-your work is assessed.
+Reads the day's trip logs and works out what each driver earned: 80% of a standard fare,
+70% of a pool fare, rounded down to whole pesewas per trip.
 
-## What this is
+## Build, test, run
 
-This is the settlement job that reads the day's trip logs and totals what each driver earned, at different shares for standard and pool rides. It passes casual use, but under load it is unreliable: the totals are
-sometimes wrong, now and then it crashes, and it leaks resources the longer it runs.
-Your job is to work out why, fix it properly, and prove it is fixed, without changing
-what it reports.
-
-## Running it
-
-Plain Java, no external dependencies. You need JDK 21. Sample data is already in `data/`.
+You need JDK 21. Sample data is in `data/`.
 
 ```bash
-javac -d target/classes src/main/java/BatchTally.java
+mvn verify                      # compiles, runs the JUnit/Mockito tests, JaCoCo report + check
+                                # (report: target/site/jacoco/index.html)
 
-# run the job once and print the driver earnings
-java -cp target/classes BatchTally run
+# without Maven
+javac -d target/classes $(find src/main/java -name '*.java')
+MAIN=com.amalitech.odorides.cli.OdoRidesApplication
 
-# reproduce the failures: runs the job many times and compares each result
-# with the known correct answer (default 200 runs on 16 threads)
-java -cp target/classes BatchTally stress
-java -cp target/classes BatchTally stress 500 8     # runs, then threads
+java -cp target/classes $MAIN run               # print the earnings report
+java -cp target/classes $MAIN stress            # 200 runs on 16 threads, each checked
+java -cp target/classes $MAIN stress 500 8      # runs, then threads
+java -cp target/classes $MAIN generate          # rewrite data/ and EXPECTED.txt
 
-# regenerate the sample data (optional; rewrites data/ and the expected answer)
-java -cp target/classes BatchTally generate
+scripts/capture-evidence.sh                     # re-record the stress evidence in evidence/after
 ```
 
-Run `stress` first, before changing anything. It is your evidence: note how many runs
-come out wrong, how many had a worker thread crash, and the count of log readers opened
-and closed. Run it again after each fix.
+`run` prints the report on standard output, exactly as before. It also prints one
+`reconciled: ...` line on standard error that finance can check against `cat data/*.log | wc -l`.
+If anything is wrong (an unreadable log, a malformed line, an unknown trip type) nothing is
+printed on standard output, the reason goes to standard error, and the exit code is 1.
 
-## What to hand in
+## Layout
 
-See the lab brief: DIAGNOSIS.md, committed before your first code change and using the
-stress results as evidence; a corrected version that is right under load, with before and
-after stress results; a short design rationale; and one improvement. You will talk
-through your work in a live review.
+| Package | Responsibility |
+|---|---|
+| `trip` | `Trip` (sealed), `StandardTrip`, `PoolTrip`, `TripKind`, `TripParser` |
+| `settlement` | `EarningsCalculator` (the rules), `SettlementLedger` (thread-safe tallies), `SettlementJob`, `SettlementReport`, `ControlTotals` |
+| `logs` | `TripLogStore` (where logs live), `DirectoryTripLogStore`, `TripLogReader` |
+| `verification` | stress harness, descriptor counter, sample-data generator |
+| `cli` | `OdoRidesApplication` (composition root), `ReportFormatter` |
+
+## Documents
+
+- `DIAGNOSIS.md`: what was broken and why (committed before the first code change)
+- `DESIGN.md`: the fixes, the design decisions, how a new trip type is added safely, the improvement
+- `evidence/before`, `evidence/steps`, `evidence/after`: stress output of the starter, after each fix, and of the final code
