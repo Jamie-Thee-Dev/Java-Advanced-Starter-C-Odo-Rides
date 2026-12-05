@@ -1,0 +1,17 @@
+# Experiment: what happens when someone adds a DELIVERY trip type?
+# (run on a scratch copy of src/main/java; javac reports these in phases, so each step shows the next gap)
+
+## Step 1: add the DELIVERY tag to TripKind and nothing else
+trip/TripParser.java:22: error: the switch expression does not cover all possible input values
+1 error
+
+## Step 2: add the DeliveryTrip record to the sealed Trip hierarchy (and the parser case)
+settlement/EarningsCalculator.java:16: error: the switch expression does not cover all possible input values
+1 error
+
+## Step 3: give deliveries an earnings rule (placeholder rate, the real one is the business's call)
+settlement/SettlementLedger.java:38: error: the switch statement does not cover all possible input values
+1 error
+
+## Step 4: decide what deliveries add to the reports
+compile errors: 0
