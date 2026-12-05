@@ -1,0 +1,16 @@
+## stress 200 16
+--- 200 runs on 16 threads: 0 wrong, 0 with a crashed worker, 200 correct
+--- log readers opened: 30000, closed: 30000
+   of the failing runs listed (max 10): grand total off 0, pool fares off 0, note count off 0
+## stress 200 16
+--- 200 runs on 16 threads: 0 wrong, 0 with a crashed worker, 200 correct
+--- log readers opened: 30000, closed: 30000
+   of the failing runs listed (max 10): grand total off 0, pool fares off 0, note count off 0
+## stress 200 16
+--- 200 runs on 16 threads: 0 wrong, 0 with a crashed worker, 200 correct
+--- log readers opened: 30000, closed: 30000
+   of the failing runs listed (max 10): grand total off 0, pool fares off 0, note count off 0
+## stress 500 8
+--- 500 runs on 8 threads: 0 wrong, 0 with a crashed worker, 500 correct
+--- log readers opened: 75000, closed: 75000
+   of the failing runs listed (max 10): grand total off 0, pool fares off 0, note count off 0
