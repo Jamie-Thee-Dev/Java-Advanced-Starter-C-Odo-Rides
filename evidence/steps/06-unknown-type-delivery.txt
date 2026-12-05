@@ -1,0 +1,2 @@
+Exception in thread "main" java.lang.IllegalStateException: settlement failed: malformed record at data/trips_a.log:2: DRIVER_01,T2,DELIVERY,5000
+exit code: 1
